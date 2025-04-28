@@ -16,7 +16,7 @@ abstract class Abstract_Meta {
      * @since 2.0.0
      * @see Option_Page::enqueues_assets()
      */
-    private const ASSETS_PATH = '/wp-custom-fields/assets';
+    private const ASSETS_PATH = '/assets';
 
     /**
      * User capability required to edit the post.
@@ -197,7 +197,7 @@ abstract class Abstract_Meta {
      * @since 1.0.0
      */
     public function enqueues_assets() {
-        $assets_path_directory_uri = get_template_directory_uri() . self::ASSETS_PATH;
+        $assets_path_directory_uri = self::get_assets_uri();
 
         if ( ! wp_script_is( 'field-media', 'registered' ) ) {
             wp_enqueue_script( 'field-media', $assets_path_directory_uri . '/js/field-media.js', array(), false, true );
@@ -249,4 +249,17 @@ abstract class Abstract_Meta {
      * @since 1.0.0
      */
     abstract public function save( $post_id );
+
+    /**
+     * Returns the URI of the assets directory, wherever the library is installed in the theme.
+     *
+     * @return string URI of the assets directory.
+     * @since 2.1.0
+     */
+    private static function get_assets_uri() {
+        $theme_path   = wp_normalize_path( get_template_directory() );
+        $library_path = wp_normalize_path( dirname( __DIR__ ) );
+
+        return get_template_directory_uri() . substr( $library_path, strlen( $theme_path ) ) . self::ASSETS_PATH;
+    }
 }
