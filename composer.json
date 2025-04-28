@@ -1,0 +1,16 @@
+{
+    "name": "fmikl/wp-custom-fields",
+    "description": "A lightweight PHP class for creating custom meta boxes in the WordPress admin area.",
+    "type": "library",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "Mikael Fourré"
+        }
+    ],
+    "autoload": {
+        "classmap": [
+            "classes/"
+        ]
+    }
+}

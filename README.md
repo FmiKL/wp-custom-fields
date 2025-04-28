@@ -10,6 +10,15 @@ This repository introduces a PHP class designed to simplify the creation of cust
 
 ## Installation and Setup
 
+With Composer, which autoloads the classes:
+
+```sh
+composer config repositories.wp-custom-fields vcs https://github.com/FmiKL/wp-custom-fields
+composer require fmikl/wp-custom-fields
+```
+
+Or manually:
+
 1. Clone or download this repository into your WordPress environment.
 2. Import the classes you need into your `functions.php` file or your plugin.
 
