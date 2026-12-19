@@ -4,7 +4,7 @@
  *
  * @package WP_Custom_Fields
  * @author Mikael Fourré
- * @version 3.0.0
+ * @version 3.0.1
  * @see https://github.com/FmiKL/wp-custom-fields
  */
 class Meta_Box {
@@ -835,15 +835,15 @@ class Meta_Box {
     }
 
     /**
-     * Returns the URI of the assets directory, wherever the library is installed in the theme.
+     * Returns the URI of the assets directory, wherever the library is installed in wp-content.
      *
      * @return string URI of the assets directory.
      * @since 2.1.0
      */
     private static function get_assets_uri() {
-        $theme_path   = wp_normalize_path( get_template_directory() );
+        $content_path = wp_normalize_path( WP_CONTENT_DIR );
         $library_path = wp_normalize_path( __DIR__ );
 
-        return get_template_directory_uri() . substr( $library_path, strlen( $theme_path ) ) . self::ASSETS_PATH;
+        return content_url( substr( $library_path, strlen( $content_path ) ) ) . self::ASSETS_PATH;
     }
 }
